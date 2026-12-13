@@ -5,7 +5,7 @@ import { SwapiSdkService } from './swapi-sdk.service.js';
 @Module({
   imports: [
     HttpClientModule.register({
-      baseUrl: 'https://swapi.tech/api/v2',
+      baseUrl: 'https://www.swapi.tech/api/v2',
       timeout: '5s',
     }),
   ],

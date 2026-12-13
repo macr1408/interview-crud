@@ -22,6 +22,7 @@ import {
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
+  ApiProduces,
   ApiTags,
   ApiUnauthorizedResponse,
   getSchemaPath,
@@ -36,6 +37,7 @@ import { Roles } from '../users/auth/roles.decorator.js';
 
 @Controller('films')
 @ApiTags('films')
+@ApiProduces('application/json')
 @ApiExtraModels(Film)
 export class FilmsController {
   constructor(private readonly filmsService: FilmsService) {}
@@ -61,6 +63,9 @@ export class FilmsController {
     },
   })
   @ApiInternalServerErrorResponse({ description: 'Database or SWAPI request failed', schema: { example: { statusCode: 500, message: 'Internal server error' } } })
+  @ApiBearerAuth()
+  @ApiUnauthorizedResponse({ description: 'A valid JWT is required', schema: { example: { statusCode: 401, message: 'Unauthorized' } } })
+  @UseGuards(JwtAuthGuard)
   findAll() {
     return this.filmsService.findAll();
   }

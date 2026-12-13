@@ -80,8 +80,9 @@ describe('FilmsController', () => {
     expect(app.get(FilmsController)).toBeDefined();
   });
 
-  it('GET /films returns the local film list without authentication', async () => {
-    const response = await request(app.getHttpServer()).get('/films').expect(200);
+  it('GET /films requires a JWT', async () => {
+    await request(app.getHttpServer()).get('/films').expect(401);
+    const response = await request(app.getHttpServer()).get('/films').set(authHeader('user')).expect(200);
 
     expect(response.body).toEqual([film]);
     expect(filmsService.findAll).toHaveBeenCalledOnce();
@@ -166,6 +167,7 @@ describe('FilmsController', () => {
   });
 
   it('requires authentication on every admin film operation', async () => {
+    await request(app.getHttpServer()).get('/films').expect(401);
     await request(app.getHttpServer()).post('/films').send({ title: 'No token' }).expect(401);
     await request(app.getHttpServer()).patch('/films/1').send({ director: 'No token' }).expect(401);
     await request(app.getHttpServer()).delete('/films/1').expect(401);
