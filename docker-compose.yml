@@ -1,0 +1,23 @@
+services:
+  node:
+    image: node:24-bookworm
+    working_dir: /interview-crud
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./src:/interview-crud
+    restart: 'no'
+    command: tail -f /dev/null
+    stdin_open: true
+    tty: true
+  database:
+    image: postgres:19.0-alpine3.25
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=interview_crud
+    volumes:
+      - ./docker/database_data:/var/lib/postgresql
+    ports:
+      - '5432:5432'
+    restart: 'no'
