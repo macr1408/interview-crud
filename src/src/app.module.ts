@@ -4,6 +4,7 @@ import { AppService } from './app.service.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { MoviesModule } from './movies/movies.module.js';
 import { UsersModule } from './users/users.module.js';
+import { User } from './users/entities/user.entity.js';
 
 @Module({
   imports: [
@@ -14,7 +15,7 @@ import { UsersModule } from './users/users.module.js';
       username: 'postgres',
       password: 'postgres',
       database: 'interview_crud',
-      entities: [],
+      entities: [User],
       synchronize: true,
     }),
     UsersModule,
