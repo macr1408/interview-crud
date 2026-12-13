@@ -1,10 +1,9 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { MoviesModule } from './movies/movies.module.js';
+import { FilmsModule } from './films/films.module.js';
 import { UsersModule } from './users/users.module.js';
 import { User } from './users/entities/user.entity.js';
+import { Film } from './films/entities/film.entity.js';
 
 @Module({
   imports: [
@@ -15,13 +14,11 @@ import { User } from './users/entities/user.entity.js';
       username: 'postgres',
       password: 'postgres',
       database: 'interview_crud',
-      entities: [User],
+      entities: [User, Film],
       synchronize: true,
     }),
     UsersModule,
-    MoviesModule,
+    FilmsModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
 })
 export class AppModule {}

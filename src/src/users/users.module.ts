@@ -4,10 +4,14 @@ import { UsersController } from './users.controller.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './entities/user.entity.js';
 import { JwtStrategy } from './jwt.strategy.js';
+import { PassportModule } from '@nestjs/passport';
+import { RolesGuard } from './auth/roles.guard.js';
+import { JwtAuthGuard } from './auth/jwt-auth.guard.js';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([User])],
+  imports: [TypeOrmModule.forFeature([User]), PassportModule.register({ defaultStrategy: 'jwt' })],
   controllers: [UsersController],
-  providers: [UsersService, JwtStrategy],
+  providers: [UsersService, JwtStrategy, JwtAuthGuard, RolesGuard],
+  exports: [JwtAuthGuard, RolesGuard],
 })
 export class UsersModule {}

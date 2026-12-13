@@ -12,5 +12,5 @@ export class User {
   passwordHash!: string;
 
   @Column({ enum: ['admin', 'user'] })
-  role: string;
+  role!: 'admin' | 'user';
 }

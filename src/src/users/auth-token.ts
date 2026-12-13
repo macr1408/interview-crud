@@ -1,14 +1,16 @@
 import { createHmac } from 'node:crypto';
+import type { UserRole } from './auth/roles.decorator.js';
 
 export interface JwtPayload {
   sub: number;
   email: string;
+  role: UserRole;
   iat: number;
   exp: number;
 }
 
 export function signAccessToken(
-  user: Pick<{ id: number; email: string }, 'id' | 'email'>,
+  user: Pick<{ id: number; email: string; role: UserRole }, 'id' | 'email' | 'role'>,
 ): string {
   const secret = process.env.JWT_SECRET;
   if (!secret) throw new Error('JWT_SECRET must be configured');
@@ -22,6 +24,7 @@ export function signAccessToken(
     JSON.stringify({
       sub: user.id,
       email: user.email,
+      role: user.role,
       iat: now,
       exp: now + 3600,
     }),

@@ -14,10 +14,10 @@ async function bootstrap() {
 
   // Documentation
   const config = new DocumentBuilder()
-    .setTitle('Movie management API')
-    .setDescription('The movie management API for Conexa')
+    .setTitle('Film management API')
+    .setDescription('The Film management API for Conexa')
     .setVersion('1.0')
-    .addTag('movie')
+    .addBearerAuth()
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
 

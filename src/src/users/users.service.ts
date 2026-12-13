@@ -59,7 +59,7 @@ export class UsersService {
       .toLocaleLowerCase('en-US');
     const user = await this.users.findOne({
       where: { email },
-      select: { id: true, email: true, passwordHash: true },
+      select: { id: true, email: true, passwordHash: true, role: true },
     });
 
     if (

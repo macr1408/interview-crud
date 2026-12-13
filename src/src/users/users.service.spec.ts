@@ -99,6 +99,7 @@ describe('UsersService authentication', () => {
       id: 7,
       email: 'conexa@test.com',
       passwordHash: created.passwordHash,
+      role: 'user',
     });
 
     const result = await service.login({
@@ -116,7 +117,24 @@ describe('UsersService authentication', () => {
     expect(
       JSON.parse(Buffer.from(payload, 'base64url').toString()),
     ).toMatchObject({ sub: 7, email: 'conexa@test.com' });
+    expect(JSON.parse(Buffer.from(payload, 'base64url').toString()).role).toBe('user');
+    expect(repository.findOne).toHaveBeenCalledWith(expect.objectContaining({
+      select: expect.objectContaining({ role: true }),
+    }));
     expect(signature).toBeTruthy();
+  });
+
+  it('includes the admin role in the JWT after admin login', async () => {
+    repository.findOneBy.mockResolvedValue(null);
+    repository.save.mockImplementation(async (user) => ({ ...user, id: 9 }));
+    await service.register({ email: 'admin@test.com', password: 'long-password', role: 'admin' });
+    const created = repository.create.mock.results[0].value as User;
+    repository.findOne.mockResolvedValue({ ...created, id: 9 });
+
+    const result = await service.login({ email: 'admin@test.com', password: 'long-password' });
+    const payload = JSON.parse(Buffer.from(result.accessToken.split('.')[1], 'base64url').toString());
+
+    expect(payload).toMatchObject({ sub: 9, email: 'admin@test.com', role: 'admin' });
   });
 
   it('rejects an unknown user or a wrong password with the same error', async () => {
@@ -141,6 +159,7 @@ describe('UsersService authentication', () => {
       id: 7,
       email: 'conexa@test.com',
       passwordHash: created.passwordHash,
+      role: 'user',
     });
 
     await expect(
